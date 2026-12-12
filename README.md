@@ -1,21 +1,27 @@
 # Swarm
 
-Swarm is a coding-agent skill for projects with several independently testable pieces. The main session acts as lead, implementers build packages in parallel, and independent verifiers check each package before it lands. The lead integrates accepted changes and checks the combined result after every wave.
+Swarm is a skill for shipping multi-part projects with Codex or Claude Code. Your main session owns the plan and integration. Subagents build independent packages in parallel, and fresh verifiers check each package as it becomes ready.
 
-The five gates cover plan approval, foundation readiness, package acceptance, wave integration, and release verification. The lead records exact checks up front and asks for approval before spawning agents. Use Swarm when the work can be split across clear interfaces. For small or tightly coupled tasks, the skill recommends working directly.
+[Swarm 2.0 release](https://github.com/akxpse/swarm/releases/tag/v2.0.0) · [Install](#install) · [How it works](#how-it-works)
 
-Swarm incorporates [Git Manager Agent Skill](https://github.com/akxpse/git-manager-agent-skill) by akxpse. It checks branch ownership and overlap, preserves progress with scoped Git checkpoints, and lands one reversible commit per accepted package. Ordinary runs review the affected code and index. Repository-wide adoption audits have their own scope.
+## What's new in 2.0
 
-Independent review starts as soon as a package is ready, while other packages are still in development. Use focused tests during editing, run independent checks on separate outputs, and cite a single result when it proves several criteria in the same gate. The candidate, integrated wave and final release each get their required checks.
+- **Review starts earlier.** A frozen package can enter independent review while the other implementers keep working. One run can support several criteria in the same gate when its output shows each result.
+- **Progress stays recoverable.** Scoped Git checkpoints preserve work on isolated branches and leave unrelated staged changes alone. Each accepted package lands as one reversible commit.
+- **Final checks can overlap.** The lead runs the full suite while an independent verifier exercises the real feature. Both use isolated copies of the same final revision.
+
+The Git workflow is adapted from [Git Manager Agent Skill](https://github.com/akxpse/git-manager-agent-skill) by akxpse. Swarm scopes routine review to the task. Give a repository-wide audit its own scope when you need one.
 
 ## Install
 
-You need Codex or Claude Code with subagents enabled. The checkout checks use Git and Python 3. Run the commands for your tool from the cloned repository. If you already have a `swarm` skill or either role installed, review your local copy before replacing it.
+Use Codex or Claude Code with subagents enabled, plus Git and Python 3. Clone the release and run the commands for your tool from the cloned folder.
 
 ```sh
-git clone https://github.com/akxpse/swarm.git
+git clone --branch v2.0.0 --depth 1 https://github.com/akxpse/swarm.git
 cd swarm
 ```
+
+If you're upgrading, review any customizations in your installed skill and role files before copying the release over them. Start a new session after updating.
 
 ### Codex
 
@@ -25,7 +31,11 @@ cp -R codex/skills/swarm ~/.agents/skills/
 cp codex/agents/swarm-implementer.toml codex/agents/swarm-verifier.toml ~/.codex/agents/
 ```
 
-Start a new Codex session in your project and enter `$swarm Build <feature>. Show me the plan before starting.`
+Open a new Codex session from your project and enter a prompt such as this.
+
+```text
+$swarm Build CSV export with separate packages for data selection, CSV encoding, and download. Show me the plan and checks before starting.
+```
 
 ### Claude Code
 
@@ -35,36 +45,51 @@ cp -R claude-code/skills/swarm ~/.claude/skills/
 cp claude-code/agents/swarm-implementer.md claude-code/agents/swarm-verifier.md ~/.claude/agents/
 ```
 
-Start Claude Code from the project you want to work on.
+Start Claude Code from your project with fork mode disabled so it can wait for custom subagents.
 
 ```sh
 CLAUDE_CODE_FORK_SUBAGENT=0 claude
 ```
 
-Enter this prompt with your own feature description.
-
 ```text
-/swarm Build <feature>. Show me the plan and checks before starting.
+/swarm Build CSV export with separate packages for data selection, CSV encoding, and download. Show me the plan and checks before starting.
 ```
 
-Review the scope, ownership and acceptance checks in the plan. Approve it in the same session when you're ready for Claude to commit the foundation and dispatch implementers. Use an explicit review waiver only when you want the lead to check Gate 1 itself.
-
-To try the planning step from a terminal, run the following in a disposable project. Print mode can wait for custom subagents without the environment variable.
+For the IDE or desktop interface, add `"CLAUDE_CODE_FORK_SUBAGENT": "0"` to the `env` object in Claude Code's `settings.json` and open a fresh conversation. To smoke-test planning from a terminal in a disposable project, use print mode.
 
 ```sh
 claude -p '/swarm Plan a CSV export with separate packages for data selection, CSV encoding, and download. Stop at Gate 1 and wait for approval.'
 ```
 
-For the Claude Code IDE or desktop interface, set `CLAUDE_CODE_FORK_SUBAGENT` to `0` under `env` in your Claude Code `settings.json`, then open a fresh conversation. For project-level installation, copy the same files under `.claude/skills/` and `.claude/agents/` in that project.
+### Install for one project
+
+Copy the complete skill directory and both role files into your project using the paths below.
+
+| Client | Skill directory | Role files |
+| --- | --- | --- |
+| Codex | `.agents/skills/swarm/` | `.codex/agents/` |
+| Claude Code | `.claude/skills/swarm/` | `.claude/agents/` |
+
+## How it works
+
+Swarm pays off when work can be divided into independently testable packages with clear interfaces. For small or tightly coupled tasks, it uses a direct workflow with normal testing.
+
+| Gate | What happens |
+| --- | --- |
+| 1. Plan | The lead records the baseline, file ownership, contracts, and checks. You approve the plan in the same session before agents start. |
+| 2. Foundation | The lead commits shared interfaces and tests, and checks that the new contract probes fail for the expected reasons. |
+| 3. Package | Implementers test their own changes. A fresh verifier independently runs the checks on each frozen package. A failed package goes back for a fix. |
+| 4. Integration | Once all packages in the wave pass and land, the lead runs the full checks and exercises their real interfaces together. |
+| 5. Release | The lead checks the final revision and an independent verifier exercises the real feature end to end. The final report includes the branch, commit, and remote status. |
+
+You can explicitly waive plan review when you want the lead to check Gate 1 itself. Pushes, pull requests, merges to shared branches, and deployments require authorization.
 
 ## Validation
 
-Both Codex and Claude Code passed all five gates on disposable three-package projects with isolated Git clones. Each trial caught an implementation defect, tests that passed without checking behavior, and a one-column budget miss. The implementers declined an out-of-scope edit and paused for a mid-wave contract revision. Fresh verifiers checked the corrected packages and ran the real executable against boundary inputs.
+Both clients passed five-gate trials in disposable Git clones. The trials covered a real defect, tests that passed without checking behavior, an out-of-scope edit request, a mid-wave contract revision, and a one-column budget miss. The 2.0 checks also exercised scheduling in both CLIs and confirmed that a reviewed Git patch landed byte for byte while an unrelated staged change stayed intact.
 
-The Claude Code trial used `claude -p` with the installed skill and custom roles. A separate planning run stopped at Gate 1 without approval. The final release recheck passed after the lead supplied the missing integration evidence and the verifier ran additional boundary probes.
-
-Run `python3 check_parity.py` with Python 3.11 or later to check that the shared instructions and role prompts match across the two versions and reference links resolve.
+Run `python3 check_parity.py` with Python 3.11 or later to check shared instructions, role prompts, and reference links.
 
 ## License
 
-Both the Codex and Claude Code versions are released under the [MIT License](LICENSE).
+[MIT](LICENSE)
