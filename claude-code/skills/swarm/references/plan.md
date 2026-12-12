@@ -21,7 +21,7 @@ Record framework, test locations and naming, relevant CI jobs, exact failing tes
 
 ## Packages in dependency order
 
-Repeat one compact entry per focused session. Reject cycles and overlapping paths, including directory globs, generated sources and tests.
+For a large or unclear split, see [options for choosing packages and waves](decomposition.md). A package must be able to pass Gate 3 against its committed wave base using only its owned changes. Repeat one compact entry per focused session. Reject cycles and overlapping paths, including directory globs, generated sources and tests.
 
 - ID, outcome, dependencies and wave. Exclusive source and test paths. Relevant forbidden paths.
 - Contract IDs provided and consumed. Example paths for naming, errors, logging and test style.

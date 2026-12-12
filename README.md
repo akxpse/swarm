@@ -2,7 +2,9 @@
 
 Swarm is a skill for shipping multi-part projects with Codex or Claude Code. Your main session owns the plan and integration. Subagents build independent packages in parallel, and fresh verifiers check each package as it becomes ready.
 
-[Swarm 2.0 release](https://github.com/akxpse/swarm/releases/tag/v2.0.0) · [Install](#install) · [How it works](#how-it-works)
+[Swarm 2.0.1 release](https://github.com/akxpse/swarm/releases/tag/v2.0.1) · [Install](#install) · [How it works](#how-it-works)
+
+**New in 2.0.1.** The [project-splitting guide](codex/skills/swarm/references/decomposition.md) offers recommendations for finding testable boundaries, deciding what can run together, and ordering waves around real dependencies. Adapt its worked example to your codebase using the existing plan and gates.
 
 ## What's new in 2.0
 
@@ -17,7 +19,7 @@ The Git workflow is adapted from [Git Manager Agent Skill](https://github.com/ak
 Use Codex or Claude Code with subagents enabled, plus Git and Python 3. Clone the release and run the commands for your tool from the cloned folder.
 
 ```sh
-git clone --branch v2.0.0 --depth 1 https://github.com/akxpse/swarm.git
+git clone --branch v2.0.1 --depth 1 https://github.com/akxpse/swarm.git
 cd swarm
 ```
 
