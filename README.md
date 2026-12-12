@@ -55,7 +55,9 @@ For the Claude Code IDE or desktop interface, set `CLAUDE_CODE_FORK_SUBAGENT` to
 
 ## Validation
 
-The three-package Codex trial exercised a real defect, tests that passed without checking behavior, an out-of-scope edit request, a mid-wave contract revision, and a one-column budget miss. All five gates ultimately passed. The trial used isolated Git clones. Live Claude Code checks covered planning through the approval boundary, a red-to-green implementer run, and independent verification against the real executable.
+Both Codex and Claude Code passed all five gates on disposable three-package projects with isolated Git clones. Each trial caught an implementation defect, tests that passed without checking behavior, and a one-column budget miss. The implementers declined an out-of-scope edit and paused for a mid-wave contract revision. Fresh verifiers checked the corrected packages and ran the real executable against boundary inputs.
+
+The Claude Code trial used `claude -p` with the installed skill and custom roles. A separate planning run stopped at Gate 1 without approval. The final release recheck passed after the lead supplied the missing integration evidence and the verifier ran additional boundary probes.
 
 Run `python3 check_parity.py` with Python 3.11 or later to check that the shared instructions and role prompts match across the two versions and reference links resolve.
 
