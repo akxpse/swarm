@@ -38,3 +38,7 @@ Start a new Claude Code session in your project and enter `/swarm Build <feature
 The three-package Codex trial exercised a real defect, tests that passed without checking behavior, an out-of-scope edit request, a mid-wave contract revision, and a one-column budget miss. All five gates ultimately passed. The trial used isolated Git clones. Live Claude Code checks covered planning through the approval boundary, a red-to-green implementer run, and independent verification against the real executable.
 
 Run `python3 check_parity.py` with Python 3.11 or later to check that the shared instructions and role prompts match across the two versions and reference links resolve.
+
+## License
+
+Both the Codex and Claude Code versions are released under the [MIT License](LICENSE).
