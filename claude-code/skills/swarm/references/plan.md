@@ -7,7 +7,7 @@ Copy the outline below. Replace all placeholders. Define long command strings an
 ## Goal and boundaries
 
 - Goal in one or two sentences, with one observable real-world outcome per goal ID.
-- In scope / explicitly out of scope / starting revision and local changes to preserve.
+- In scope / explicitly out of scope / agreed base revision, local changes to preserve, task branch and intended landing target. Record overlapping work and the local integration strategy. Identify any already authorized remote action and destination.
 - Architecture decisions and why. List lead-owned paths, including shared wiring, fixtures, contract and integration tests.
 - Contract table, one row per seam. Give ID, code location, providers and consumers, exact signature and types or method, path, request/response and schema, units, limits, ordering, errors and examples. Include the expected red assertion and green command for each.
 
@@ -17,7 +17,7 @@ Copy the outline below. Replace all placeholders. Define long command strings an
 |---|---|---|---|
 | Build, lint, types, full suite, applicable budgets (one row each) | … | … | … |
 
-Record framework, test locations and naming, relevant CI jobs, exact failing test IDs and reasons, and any unavailable commands. Plan missing setup at Gate 2. Identify unit, contract, integration and end-to-end checks, their authors, commands, fixtures and expected outputs. Identify how to distinguish original tests from staged contract checks without hiding regressions. Cite each threshold's config, CI or user decision. If a needed standard is missing, propose one for the user to decide. A review waiver alone supplies no missing decision.
+Record framework, test locations and naming, relevant CI jobs, exact failing test IDs and reasons, and any unavailable commands. Use observed runtimes to choose wave width and decide which commands can run concurrently. Plan missing setup at Gate 2. Identify unit, contract, integration and end-to-end checks, their authors, commands, fixtures and expected outputs. Identify how to distinguish original tests from staged contract checks without hiding regressions. Cite each threshold's config, CI or user decision. If a needed standard is missing, propose one for the user to decide. A review waiver alone supplies no missing decision.
 
 ## Packages in dependency order
 

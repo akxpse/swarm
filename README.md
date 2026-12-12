@@ -4,6 +4,10 @@ Swarm is a coding-agent skill for projects with several independently testable p
 
 The five gates cover plan approval, foundation readiness, package acceptance, wave integration, and release verification. The lead records exact checks up front and asks for approval before spawning agents. Use Swarm when the work can be split across clear interfaces. For small or tightly coupled tasks, the skill recommends working directly.
 
+Swarm incorporates [Git Manager Agent Skill](https://github.com/akxpse/git-manager-agent-skill) by akxpse. It checks branch ownership and overlap, preserves progress with scoped Git checkpoints, and lands one reversible commit per accepted package. Ordinary runs review the affected code and index. Repository-wide adoption audits have their own scope.
+
+Independent review starts as soon as a package is ready, while other packages are still in development. Use focused tests during editing, run independent checks on separate outputs, and cite a single result when it proves several criteria in the same gate. The candidate, integrated wave and final release each get their required checks.
+
 ## Install
 
 You need Codex or Claude Code with subagents enabled. The checkout checks use Git and Python 3. Run the commands for your tool from the cloned repository. If you already have a `swarm` skill or either role installed, review your local copy before replacing it.

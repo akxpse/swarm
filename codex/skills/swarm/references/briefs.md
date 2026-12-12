@@ -4,7 +4,7 @@ The lead fills the common block, the rules, **all nine Gate 3 items verbatim fro
 
 ## Common block
 
-- Role, package or release ID, wave, exact directory, base and candidate revision if applicable. Overall goal, package purpose, dependencies, out-of-scope list.
+- Role, package or release ID, wave, exact directory, task or package branch, base and candidate revision if applicable. Overall goal, package purpose, dependencies, out-of-scope list.
 - Exclusive editable paths including tests, prohibited paths (everything else), shared file owners. For verification, editable project paths = none. List package ownership separately for diff review.
 - Contracts provided/consumed, precise signatures, schemas, errors, code/test paths and current revision. Include the relevant plan excerpt.
 - Each criterion → input and expected behavior → named test. Include examples from this repo for names, errors, logging and tests.
@@ -21,7 +21,7 @@ The lead fills the common block, the rules, **all nine Gate 3 items verbatim fro
 
 ## Implementer block
 
-Implement only the specified slice and its tests. Where practical, show each test failing for the expected reason first, then implement and rerun it. Include boundaries and errors. Self-check the full Gate 3 checklist, including a sensitivity check in scratch. Return results for independent decision, never approval. For fixes, reproduce the defect with a regression test before fixing it. Report blockers immediately and wait for a revised lead brief. Follow the lead's commit instructions.
+Implement only the specified slice and its tests. Where practical, show each test failing for the expected reason first, then implement and rerun it. Include boundaries and errors. Use targeted checks while editing. Apply the lead's [checkpoint instructions](git.md) only on your assigned branch, reviewing the entire staged diff. Leave checkpoint commits local and identify any WIP. Self-check the full Gate 3 checklist, including a sensitivity check in scratch. Return the frozen candidate or owned diff for independent decision. For fixes, reproduce the defect with a regression test before fixing it. Report blockers immediately and wait for a revised lead brief.
 
 ## Verifier block
 
