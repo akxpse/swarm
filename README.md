@@ -31,7 +31,27 @@ cp -R claude-code/skills/swarm ~/.claude/skills/
 cp claude-code/agents/swarm-implementer.md claude-code/agents/swarm-verifier.md ~/.claude/agents/
 ```
 
-Start a new Claude Code session in your project and enter `/swarm Build <feature>. Show me the plan before starting.`
+Start Claude Code from the project you want to work on.
+
+```sh
+CLAUDE_CODE_FORK_SUBAGENT=0 claude
+```
+
+Enter this prompt with your own feature description.
+
+```text
+/swarm Build <feature>. Show me the plan and checks before starting.
+```
+
+Review the scope, ownership and acceptance checks in the plan. Approve it in the same session when you're ready for Claude to commit the foundation and dispatch implementers. Use an explicit review waiver only when you want the lead to check Gate 1 itself.
+
+To try the planning step from a terminal, run the following in a disposable project. Print mode can wait for custom subagents without the environment variable.
+
+```sh
+claude -p '/swarm Plan a CSV export with separate packages for data selection, CSV encoding, and download. Stop at Gate 1 and wait for approval.'
+```
+
+For the Claude Code IDE or desktop interface, set `CLAUDE_CODE_FORK_SUBAGENT` to `0` under `env` in your Claude Code `settings.json`, then open a fresh conversation. For project-level installation, copy the same files under `.claude/skills/` and `.claude/agents/` in that project.
 
 ## Validation
 
