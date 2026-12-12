@@ -1,0 +1,9 @@
+# Claude Code execution
+
+Keep `/swarm` in the main conversation. Use the **Agent** tool with explicit `subagent_type: swarm-implementer` once per ready package, in parallel after Gate 2. Pass the filled brief as the prompt. Use `subagent_type: swarm-verifier` in a fresh Agent call for each acceptance and for final end-to-end verification. Both roles are Markdown files under `~/.claude/agents/` or `.claude/agents/`. Avoid conversation forks for review because they carry the author's explanation. Do not use agent teams or peer messaging.
+
+Use the lower of the requested wave width (default four) and free capacity, including any `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` limit. Wait for actual completion messages before evaluating a gate. Background dispatch is not completion. If slots are occupied, queue pending packages. The lead may resume the same implementer for a fix with the updated brief and findings. Start verification from scratch each time. If permissions prevent a check, report it instead of bypassing the session's controls.
+
+Follow [checkout and review isolation](isolation.md). Prefer explicit worktrees pinned to the committed wave base. When using native `isolation: worktree`, first ensure the resulting HEAD equals the approved base. Claude Code can start from the default branch, missing local foundation commits. Use absolute file paths and explicitly set the working directory for each Bash call. Shell directory changes may not persist. The verifier omits Edit and Write but still needs Bash for tests and scratch probes. Always compare the protected files before and after.
+
+Use Read for reference files. Run baseline and gate commands separately, exactly as authorized, from the correct checkout. A compound command may be denied even when individual checks are allowed. Report a blocked check accurately and request any needed permission through the host.
